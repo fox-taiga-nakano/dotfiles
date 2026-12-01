@@ -5,7 +5,7 @@
 実行中のツールの行だけ、stdin の値で CTX を表示する。
 
 1行目: モデル名・エフォート・Gitブランチ・差分・PR
-2行目以降: Claude / Codex / Antigravity / Copilot の使用量を列をそろえた表で表示する
+2行目以降: Claude / Codex / Copilot / Antigravity の使用量を列をそろえた表で表示する
 """
 import json
 import os
@@ -472,8 +472,8 @@ def main():
     providers = (
         ('Claude', claude_cells(cache, data if host == 'Claude' else None)),
         ('Codex', codex_cells(cache)),
-        ('Antigravity', antigravity_cells(cache, data if host == 'Antigravity' else None)),
         ('Copilot', copilot_cells(cache)),
+        ('Antigravity', antigravity_cells(cache, data if host == 'Antigravity' else None)),
     )
     rows = [(name, cells) for name, cells in providers if cells]
     save_cache(cache)
