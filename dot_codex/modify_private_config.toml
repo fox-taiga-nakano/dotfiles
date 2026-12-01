@@ -1,0 +1,10 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Preserve machine-local settings such as project trust and hook approvals. */ -}}
+{{- $current := fromToml .chezmoi.stdin -}}
+{{- $shared := include ".chezmoitemplates/codex-config.toml" | fromToml -}}
+{{- $merged := mergeOverwrite (deepCopy $current) $shared -}}
+{{- if deepEqual $current $merged -}}
+  {{- .chezmoi.stdin -}}
+{{- else -}}
+  {{- toToml $merged -}}
+{{- end -}}

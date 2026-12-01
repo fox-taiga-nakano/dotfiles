@@ -1,0 +1,29 @@
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+personality = "pragmatic"
+approvals_reviewer = "auto_review"
+
+[mcp_servers.serena]
+command = "uvx"
+args = ["--from", "git+https://github.com/oraios/serena", "serena", "start-mcp-server", "--context", "codex"]
+
+[mcp_servers.serena.tools.write_memory]
+approval_mode = "approve"
+
+[features]
+hooks = true
+apps = true
+multi_agent_v2 = true
+guardian_approval = true
+prevent_idle_sleep = true
+tui_extensions_statusline = true
+
+[plugins."github@openai-curated"]
+enabled = true
+
+[plugins."google-drive@openai-curated"]
+enabled = true
+
+[tui]
+status_line = ["model-with-reasoning", "git-branch", "pull-request-number", "branch-changes", "context-used", "five-hour-limit", "weekly-limit", "task-progress"]
+status_line_use_colors = true
