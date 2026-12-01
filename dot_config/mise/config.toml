@@ -14,6 +14,7 @@ hunk = "latest"
 "npm:concurrently" = "latest"
 ffmpeg = "latest"
 antigravity-cli = "latest"
+"npm:typescript-language-server" = "latest"
 
 [settings]
 idiomatic_version_file_enable_tools = ["node"]
