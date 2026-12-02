@@ -1,25 +1,31 @@
-if !exists('g:loaded_lspsaga') | finish | endif
+if !exists('g:lspsaga_version') | finish | endif
 
 lua << EOF
-local saga = require 'lspsaga'
+require('lspsaga').setup({
+  ui = {
+    border = 'rounded',
+  },
+  lightbulb = {
+    enable = false,
+  },
+})
 
-saga.init_lsp_saga {
-  error_sign = '',
-  warn_sign = '',
-  hint_sign = '',
-  infor_sign = '',
-  border_style = "round",
-  code_action_prompt = {
-    enable = false
-  }
-}
-
+-- diagnostic のサインアイコン (lspsaga 側の error_sign などは廃止された)
+vim.diagnostic.config({
+  signs = {
+    text = {
+      [vim.diagnostic.severity.ERROR] = '',
+      [vim.diagnostic.severity.WARN] = '',
+      [vim.diagnostic.severity.HINT] = '',
+      [vim.diagnostic.severity.INFO] = '',
+    },
+  },
+})
 EOF
 
 nnoremap <silent> <C-j> <Cmd>Lspsaga diagnostic_jump_next<CR>
 nnoremap <silent>K <Cmd>Lspsaga hover_doc<CR>
-"nnoremap <silent> K <Cmd>lua require('lspsaga.hover').render_hover_doc()<CR>
-inoremap <silent> <C-k> <Cmd>Lspsaga signature_help<CR>
-nnoremap <silent> gd <Cmd>Lspsaga lsp_finder<CR>
-nnoremap <silent> gp <Cmd>Lspsaga preview_definition<CR>
+inoremap <silent> <C-k> <Cmd>lua vim.lsp.buf.signature_help()<CR>
+nnoremap <silent> gd <Cmd>Lspsaga finder<CR>
+nnoremap <silent> gp <Cmd>Lspsaga peek_definition<CR>
 nnoremap <silent> gr <Cmd>Lspsaga rename<CR>
