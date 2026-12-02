@@ -4,6 +4,7 @@
 alias cat="bat"
 alias open="explorer.exe"
 alias claude-mem='bun "/home/taiga/.claude/plugins/marketplaces/thedotmack/plugin/scripts/worker-service.cjs"'
+alias vim="nvim"
 
 # =========================================
 # pnpm
