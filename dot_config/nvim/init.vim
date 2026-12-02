@@ -107,7 +107,6 @@ au BufNewFile,BufRead *.fish set filetype=fish
 
 set suffixesadd=.js,.es,.jsx,.json,.css,.less,.sass,.styl,.php,.py,.md
 
-autocmd FileType coffee setlocal shiftwidth=2 tabstop=2
 autocmd FileType ruby setlocal shiftwidth=2 tabstop=2
 autocmd FileType yaml setlocal shiftwidth=2 tabstop=2
 augroup END
@@ -126,6 +125,9 @@ if has("unix")
 endif
 if has('win32')
   runtime ./windows.vim
+endif
+if has('wsl')
+  runtime ./wsl.vim
 endif
 
 let mapleader = ' '

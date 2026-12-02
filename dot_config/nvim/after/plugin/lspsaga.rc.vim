@@ -28,4 +28,4 @@ nnoremap <silent>K <Cmd>Lspsaga hover_doc<CR>
 inoremap <silent> <C-k> <Cmd>lua vim.lsp.buf.signature_help()<CR>
 nnoremap <silent> gd <Cmd>Lspsaga finder<CR>
 nnoremap <silent> gp <Cmd>Lspsaga peek_definition<CR>
-nnoremap <silent> gr <Cmd>Lspsaga rename<CR>
+nnoremap <silent> grn <Cmd>Lspsaga rename<CR>
