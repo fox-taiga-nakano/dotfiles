@@ -100,12 +100,14 @@
     "frontend-design@claude-plugins-official": true,
     "serena@claude-plugins-official": true,
     "skill-creator@claude-plugins-official": true,
-    "typescript-lsp@claude-plugins-official": true
+    "typescript-lsp@claude-plugins-official": true,
+    "cc-plugin-you-should-know@builtin": true
   },
   "extraKnownMarketplaces": {},
   "outputStyle": "Table Based",
   "language": "japanese",
   "effortLevel": "medium",
+  "advisorModel": "opus",
   "askUserQuestionTimeout": "never",
   "plansDirectory": "./.claude/plans",
   "tui": "fullscreen",
@@ -114,6 +116,5 @@
   "remoteControlAtStartup": true,
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
-  "voiceEnabled": true,
-  "advisorModel": "opus"
+  "voiceEnabled": true
 }
