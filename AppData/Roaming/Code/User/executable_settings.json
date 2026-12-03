@@ -234,12 +234,13 @@
   "editor.minimap.enabled": false,
   "git.autofetch": true,
   "githubPullRequests.fileListLayout": "tree",
-  "workbench.editorAssociations": {
-    "*.copilotmd": "vscode.markdown.preview.editor",
-    "*.md": "vscode.markdown.preview.editor",
-  },
   "mise.binPath": "/home/linuxbrew/.linuxbrew/bin/mise",
   "workbench.browser.searchEngine": "google",
   "markdown.preview.breaks": true,
   "window.confirmBeforeClose": "always",
+  "json.schemaDownload.trustedDomains": {
+    "https://turbo.build/": true
+  },
+  "window.density.layout": "compact",
+  "markdown.validate.enabled": true,
 }
