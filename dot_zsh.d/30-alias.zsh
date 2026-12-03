@@ -30,7 +30,7 @@ alias build='mise build'
 alias dc='docker compose'
 alias dp='docker ps'
 
-EZA_BASE='--color=always --group-directories-first --icons --show-symlinks --git -F'
+EZA_BASE='--color=always --group-directories-first --icons --show-symlinks --git --classify=always'
 # =========================================
 # ls replacement
 # =========================================
