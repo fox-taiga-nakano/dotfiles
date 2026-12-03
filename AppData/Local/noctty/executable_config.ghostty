@@ -1,0 +1,78 @@
+# noctty (Windows 版 Ghostty) の設定。taiga-tech/dotfiles の ghostty 設定をもとに、macOS 専用の項目を除いている
+
+theme = Zeonica
+background-opacity = 0.7
+font-family = "RictyDiminished Nerd Font"
+font-size = 10
+cursor-style = block
+cursor-style-blink = true
+
+mouse-hide-while-typing = true
+desktop-notifications = true
+
+# window
+window-width = 135
+window-height = 40
+
+shell-integration-features = cursor,sudo,title,ssh-env,ssh-terminfo,path
+
+# keybind (Windows Terminal の設定に合わせる。Herdr の prefix は ctrl+b を \x02 で送る)
+
+# 入力
+keybind = shift+enter=text:\x1b[13;2u
+keybind = ctrl+v=paste_from_clipboard
+keybind = ctrl+shift+v=unbind
+keybind = ctrl+c=unbind
+
+# ----- Herdr Workspace / Tab -----
+
+# Workspace 切り替え
+keybind = ctrl+tab=text:\x02\x1b[C
+keybind = ctrl+shift+tab=text:\x02\x1b[D
+
+# 新規 Tab / 新規 Workspace / 閉じる
+keybind = ctrl+t=text:\x02c
+keybind = ctrl+n=text:\x02N
+keybind = ctrl+w=text:\x02x
+keybind = ctrl+shift+w=text:\x02X
+
+# Workspace 1..9 (prefix + alt + number)
+keybind = ctrl+shift+1=text:\x02\x1b1
+keybind = ctrl+shift+2=text:\x02\x1b2
+keybind = ctrl+shift+3=text:\x02\x1b3
+keybind = ctrl+shift+4=text:\x02\x1b4
+keybind = ctrl+shift+5=text:\x02\x1b5
+keybind = ctrl+shift+6=text:\x02\x1b6
+keybind = ctrl+shift+7=text:\x02\x1b7
+keybind = ctrl+shift+8=text:\x02\x1b8
+keybind = ctrl+shift+9=text:\x02\x1b9
+
+# Tab 1..9
+keybind = ctrl+1=text:\x021
+keybind = ctrl+2=text:\x022
+keybind = ctrl+3=text:\x023
+keybind = ctrl+4=text:\x024
+keybind = ctrl+5=text:\x025
+keybind = ctrl+6=text:\x026
+keybind = ctrl+7=text:\x027
+keybind = ctrl+8=text:\x028
+keybind = ctrl+9=text:\x029
+
+# ----- Herdr Pane -----
+
+# 分割
+keybind = ctrl+d=text:\x02v
+keybind = ctrl+shift+d=text:\x02-
+
+# Pane 移動 (左 / 下 / 上 / 右)
+keybind = ctrl+[=text:\x02h
+keybind = ctrl+shift+]=text:\x02j
+keybind = ctrl+shift+[=text:\x02k
+keybind = ctrl+]=text:\x02l
+
+# Zoom
+keybind = ctrl+shift+enter=text:\x02z
+window-padding-x = 0
+window-padding-y = 0
+default-profile = wsl-default
+shell-integration = zsh
