@@ -16,7 +16,9 @@
   "iconThemeDark": "none",
   "iconThemeLight": "none",
   "iconThemeSync": false,
-  "keybindings": {},
+  "keybindings": {
+    "tabs.close": "Ctrl+Alt+Q"
+  },
   "lsp": true,
   "lspAutoInstall": true,
   "lspCompletion": true,
