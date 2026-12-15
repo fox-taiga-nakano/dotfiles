@@ -6,7 +6,7 @@ source "$(dirname "$(realpath "$0")")/../../lib/wt.sh"
 wt_load
 wt_require_config
 wt_require_worktree
-wt_has_services || wt_die "services がありません: $WT_CONFIG"
+wt_has_services || wt_die "$(wt_no_services)"
 mise wt:ports "$WT_PATH"
 mise wt:status --check-free >/dev/null
 wt_export_env

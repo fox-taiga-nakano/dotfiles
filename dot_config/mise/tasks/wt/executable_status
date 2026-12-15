@@ -6,7 +6,7 @@ set -euo pipefail
 source "$(dirname "$(realpath "$0")")/../../lib/wt.sh"
 wt_load
 wt_require_config
-wt_has_services || wt_die "services がありません: $WT_CONFIG"
+wt_has_services || { wt_no_services; exit 0; }
 slot="$(wt_slot)"
 echo "このチェックアウト: slot=${slot:-未割り当て} $( [ -z "$slot" ] || wt_ports "$slot" | tr '\t' '=' | tr '\n' ' ')"
 declare -A owner

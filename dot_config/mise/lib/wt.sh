@@ -1,7 +1,8 @@
 # shellcheck shell=bash
 # worktree タスク (~/.config/mise/tasks/wt/*) の共通処理。各タスクが source する
 #
-# 設定はメインのチェックアウトの .herdr/worktree.json (worktree からも常にメイン側を読む)。項目はすべて省略可。
+# 設定はメインのチェックアウトの .herdr/worktree.json (worktree からも常にメイン側を読む)。
+# 項目はすべて省略可。ファイル自体が無ければ空の設定 {} として扱う (ファイルは作らない)。
 #   sync       メインから worktree にコピーするパスの配列 (glob 可。末尾 / はディレクトリごと置き換え)
 #   slot_step  ポート = port + slot × slot_step (slot はメイン 0、worktree 1〜9。<worktree>/.ports.env の PORT_SLOT)
 #   services   { "<名前>": { "port": <既定ポート>, "cmd": "<wt:serve で起動するコマンド (任意)>" } }
@@ -24,8 +25,9 @@ wt_load() {
 
 wt_has_config() { [ -f "$WT_CONFIG" ]; }
 
+# 設定を検証する (無ければ空の設定なので何もしない)
 wt_require_config() {
-  wt_has_config || wt_die "設定がありません: $WT_CONFIG"
+  wt_has_config || return 0
   local err
   err="$(jq -e '
     def fail($m): error($m);
@@ -51,7 +53,11 @@ wt_require_config() {
   ' --arg hooks "$WT_HOOKS" "$WT_CONFIG" 2>&1 >/dev/null)" || wt_die "$WT_CONFIG: $(sed -E 's/^jq: error \(at [^)]*\): //' <<<"$err")"
 }
 
-wt_cfg() { jq -r "$@" "$WT_CONFIG"; }
+wt_cfg() { if wt_has_config; then jq -r "$@" "$WT_CONFIG"; else jq -r "$@" <<<'{}'; fi; }
+
+wt_no_services() {
+  if wt_has_config; then echo "services がありません: $WT_CONFIG"; else echo "services がありません ($WT_CONFIG がありません)"; fi
+}
 
 wt_has_services() { [ "$(wt_cfg '.services // {} | length')" -gt 0 ]; }
 
@@ -86,7 +92,7 @@ wt_run_hook() {
   while IFS= read -r -d '' cmd; do
     echo "==> $1: $cmd" >&2
     (cd "$WT_PATH" && bash -c "$cmd") || wt_die "フック $1 が失敗しました (exit $?): $cmd"
-  done < <(jq -j --arg h "$1" '.hooks[$h] // [] | .[] | . + "\u0000"' "$WT_CONFIG")
+  done < <(wt_cfg -j --arg h "$1" '.hooks[$h] // [] | .[] | . + "\u0000"')
 }
 
 # 「ポート<TAB>pid」で listen 中の TCP ポートを出力する

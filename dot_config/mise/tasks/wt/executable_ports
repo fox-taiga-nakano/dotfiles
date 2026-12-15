@@ -8,6 +8,8 @@ source "$(dirname "$(realpath "$0")")/../../lib/wt.sh"
 wt_load "${usage_path:-.}"
 wt_require_config
 wt_require_worktree
+# 設定が無ければ割り当てるものが無い (.ports.env を作ると未追跡ファイルが残るので何も書かない)
+wt_has_config || { echo "skip: $WT_CONFIG がないのでポートは割り当てません" >&2; exit 0; }
 dest="$WT_PATH"
 others="$(git -C "$WT_MAIN" worktree list --porcelain | sed -n 's/^worktree //p' | while read -r p; do [ "$p" = "$dest" ] || wt_slot_of "$p"; done)"
 slot="${usage_slot:-}"
