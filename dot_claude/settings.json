@@ -107,7 +107,6 @@
   "outputStyle": "Table Based",
   "language": "japanese",
   "effortLevel": "medium",
-  "advisorModel": "opus",
   "askUserQuestionTimeout": "never",
   "plansDirectory": "./.claude/plans",
   "tui": "fullscreen",
