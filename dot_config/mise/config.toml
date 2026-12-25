@@ -17,6 +17,7 @@ antigravity-cli = "latest"
 "npm:typescript-language-server" = "latest"
 neovim = "latest"
 tree-sitter = "latest"
+"pipx:serena-agent" = { version = "latest", uvx_args = "--python 3.13" }
 
 [settings]
 idiomatic_version_file_enable_tools = ["node"]

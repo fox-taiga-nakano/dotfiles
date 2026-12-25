@@ -36,6 +36,10 @@
 - ユーザーに文脈切替を要求しない
 - 指示がなくてもCIの失敗を直す
 
+### 7. ブランチと worktree
+- ブランチを切る場合は、worktree を作成する
+- worktree を作成する場合は、Herdr の worktree を使う（`herdr worktree create --branch <ブランチ名> --base <起点>`）
+
 ## タスク管理
 
 1. **まず計画**: `tasks/todo.md` にチェック可能な計画を書く
